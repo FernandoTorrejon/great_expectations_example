@@ -14,6 +14,10 @@ FILE_CONFIGURE = "data/yellow_tripdata_2021-11.csv"
 # -- Load data for configuration
 df_configure = pd.read_csv(FILE_CONFIGURE)
 
+#
+# Creation EXPECTATIONS SUITE to run it over our TEST DATASET
+#
+
 # -- 1. Initialize GX for configuration & set up in-memory source
 context = gx.get_context(mode="file")
 
@@ -26,6 +30,7 @@ expectation_suite = gx.ExpectationSuite(name=NAME_EXPECTATION_SUITE)
 expectation_suite = context.suites.add(expectation_suite)
 
 # -- 2.1. Define table level expectations
+#         Simple want to validate that it contains all columns existing in PD dataframe.
 columns = list(df_configure.columns)
 expectation = gx.expectations.ExpectTableColumnsToMatchSet(column_set=columns)
 expectation_suite.add_expectation(expectation)
@@ -57,7 +62,7 @@ for date_column in date_columns:
     )
     expectation_suite.add_expectation(expectation)
 
-# -- 2.2.4. Validate non-zero columns
+# -- 2.2.4. Validate non-zero columns (not negative column value)
 numeric_columns = [
     "passenger_count",
     "trip_distance",
@@ -75,8 +80,9 @@ batch_parameters = {"dataframe": df_configure}
 batch = batch_definition.get_batch(batch_parameters=batch_parameters)
 validation_results = batch.validate(expectation_suite)
 
-# -- 3. Bundle suite and batch into validation definition and checkpoint w/ bundled
+# -- 3. BUNDLE SUITE and batch into validation definition and checkpoint w/ bundled
 # --    actions for easy execution later
+# It BUNDLES up definition validations and also follow-up actions to that.
 validation_definition = gx.ValidationDefinition(
     data=batch_definition,
     suite=expectation_suite,
@@ -84,6 +90,13 @@ validation_definition = gx.ValidationDefinition(
 )
 _ = context.validation_definitions.add(validation_definition)
 
+# Based on the outcome of those validations do something
+# Notify the site builders of all data docs sites of a Data Context that a validation result
+# should be added to the data docs
+
+# UpdateDataDocsAction ->
+#   Updating the DataDocs is just one of the build-in actions.
+#   Generate a HTML file data_testing_gx_1/gx/uncommitted/data_docs/local_site/expectations/pandas_tutorial.html
 action_list = [
     gx.checkpoint.UpdateDataDocsAction(
         name="update_all_data_docs",

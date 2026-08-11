@@ -1,6 +1,7 @@
 import great_expectations as gx
 import pandas as pd
 
+# New DataSet with same EXPECTATION SUITE to validate NEW DATA (CSV)
 # -- Runtime constants
 NAME_CHECKPOINT = "pandas"
 FILE_TEST = "data/yellow_tripdata_2022-01.csv"

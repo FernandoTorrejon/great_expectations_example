@@ -1,0 +1,273 @@
+{
+  "expectations": [
+    {
+      "id": "2ac90fc6-13b4-43eb-becd-4c6620fce49b",
+      "kwargs": {
+        "column_set": [
+          "VendorID",
+          "tpep_pickup_datetime",
+          "tpep_dropoff_datetime",
+          "passenger_count",
+          "trip_distance",
+          "RatecodeID",
+          "store_and_fwd_flag",
+          "PULocationID",
+          "DOLocationID",
+          "payment_type",
+          "fare_amount",
+          "extra",
+          "mta_tax",
+          "tip_amount",
+          "tolls_amount",
+          "improvement_surcharge",
+          "total_amount",
+          "congestion_surcharge",
+          "airport_fee"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_table_columns_to_match_set"
+    },
+    {
+      "id": "7dfdee39-728b-403e-b0b5-62f3c3600dcb",
+      "kwargs": {
+        "column": "VendorID",
+        "value_set": [
+          1,
+          2
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "8c575698-6af0-4e84-906e-2eddf76809ba",
+      "kwargs": {
+        "column": "VendorID"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "1310b798-e63c-472a-adef-587ea2199f56",
+      "kwargs": {
+        "column": "tpep_pickup_datetime"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "1dca4d77-ac74-46ef-aa54-32b945ce0709",
+      "kwargs": {
+        "column": "tpep_dropoff_datetime"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "44cfab08-20b4-4134-9c59-53cbd3bccba7",
+      "kwargs": {
+        "column": "passenger_count"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "dc1ebd39-82e2-47fc-b5a3-42d71dfdb93b",
+      "kwargs": {
+        "column": "trip_distance"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "8114e564-d4a6-405d-82f0-0d7796070fa2",
+      "kwargs": {
+        "column": "RatecodeID"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "6aab6f02-7bbd-4c12-947c-89d7f62027a9",
+      "kwargs": {
+        "column": "store_and_fwd_flag"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "860aaa15-8680-4884-b284-e629bef9be1c",
+      "kwargs": {
+        "column": "PULocationID"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "1db327f8-becb-49ad-86e9-878eb19aa2d9",
+      "kwargs": {
+        "column": "DOLocationID"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "06ad1c6d-9a22-4dd8-a9db-c53296588286",
+      "kwargs": {
+        "column": "payment_type"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "78d1f07f-3207-4a9c-86bc-274f29d3b85a",
+      "kwargs": {
+        "column": "fare_amount"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "8cc51b2c-40d5-4155-b8e1-6bf5c2545673",
+      "kwargs": {
+        "column": "extra"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "5b0171a4-06c1-4301-b44a-7c7cabae8565",
+      "kwargs": {
+        "column": "mta_tax"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "279c83a3-f415-4db7-adf2-5db5b6d618a4",
+      "kwargs": {
+        "column": "tip_amount"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "4c4a8e08-475b-40b8-baf2-4c0e1142eb07",
+      "kwargs": {
+        "column": "tolls_amount"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "e4979ddf-04e6-4103-b726-fb7c1983e7f4",
+      "kwargs": {
+        "column": "improvement_surcharge"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "290a61a1-0a87-4272-bfac-7561fcc767fc",
+      "kwargs": {
+        "column": "total_amount"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "28b1c23f-5583-4bc1-accf-89e4c538b7df",
+      "kwargs": {
+        "column": "congestion_surcharge"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "feca7e1a-dfa3-40e3-9d78-a564220702aa",
+      "kwargs": {
+        "column": "airport_fee"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "fa945f99-80d8-4265-a8e7-49f99f6de18b",
+      "kwargs": {
+        "column": "tpep_pickup_datetime",
+        "regex": "^(?:19|20)\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01]) (?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d$"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_match_regex"
+    },
+    {
+      "id": "5fb75e3c-68a1-4790-b26e-126025c5b514",
+      "kwargs": {
+        "column": "tpep_dropoff_datetime",
+        "regex": "^(?:19|20)\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01]) (?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d$"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_match_regex"
+    },
+    {
+      "id": "7ce34510-1670-4373-9187-ee39b0f19841",
+      "kwargs": {
+        "column": "passenger_count",
+        "min_value": 0.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "d100c5e1-df18-4dbc-a4f8-e99f280fe879",
+      "kwargs": {
+        "column": "trip_distance",
+        "min_value": 0.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "af647f40-3cba-4320-9e42-7579b72af9a4",
+      "kwargs": {
+        "column": "tip_amount",
+        "min_value": 0.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    }
+  ],
+  "id": "db7c1864-f901-46aa-b02e-f60e933adcf8",
+  "meta": {
+    "great_expectations_version": "1.20.0"
+  },
+  "name": "pandas_tutorial",
+  "notes": null
+}

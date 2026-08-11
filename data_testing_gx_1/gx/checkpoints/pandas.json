@@ -1,0 +1,20 @@
+{
+  "actions": [
+    {
+      "name": "update_all_data_docs",
+      "site_names": [],
+      "type": "update_data_docs"
+    }
+  ],
+  "id": "b390ef46-d768-4dc4-a74a-e816df3601cf",
+  "name": "pandas",
+  "result_format": {
+    "result_format": "COMPLETE"
+  },
+  "validation_definitions": [
+    {
+      "id": "456bacf3-20ff-4d2a-94e4-60a5f4be4ecf",
+      "name": "pandas_validation"
+    }
+  ]
+}
