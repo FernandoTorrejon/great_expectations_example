@@ -83,15 +83,15 @@ data_docs_sites:
 fluent_datasources:
   pandas:
     type: pandas
-    id: e6aaf9b4-66cb-4b56-a673-1c64cd32c2a3
+    id: 4b2d629e-54f7-4d54-8677-6387bbea558b
     assets:
       tutorial_data:
         type: dataframe
-        id: 8d004a8e-8df7-4a1a-b1fb-26ea8920456c
+        id: c7b3ba94-1e3d-46fb-abb7-b8bfa8c963a5
         batch_metadata: {}
         batch_definitions:
           pandas_tutorial:
-            id: eab2284b-fd07-4638-9768-d966d01a12db
+            id: b34249fd-96a2-46a0-bbc1-2a575b83a3a9
             partitioner:
-analytics_enabled:
+analytics_enabled: true
 data_context_id: 4d4512c7-83f8-43a3-b463-36b80b7d9768

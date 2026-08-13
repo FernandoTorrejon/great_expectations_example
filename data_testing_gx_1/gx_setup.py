@@ -21,13 +21,39 @@ df_configure = pd.read_csv(FILE_CONFIGURE)
 # -- 1. Initialize GX for configuration & set up in-memory source
 context = gx.get_context(mode="file")
 
-data_source = context.data_sources.add_pandas(name=NAME_DATA_SOURCE)
-data_asset = data_source.add_dataframe_asset(name=NAME_DATA_ASSET)
-batch_definition = data_asset.add_batch_definition_whole_dataframe(NAME_BATCH_DEF)
+# -- 2. Register data_sources, data_asset, batch_definition
+
+# Data Sources
+existing_data_sources = list(context.data_sources.all())
+
+if NAME_DATA_SOURCE in existing_data_sources:
+    data_source = context.data_sources.get(name=NAME_DATA_SOURCE)
+else:
+    data_source = context.data_sources.add_pandas(name=NAME_DATA_SOURCE)
+
+# Data Asset
+existing_data_asset_names = [asset.name for asset in data_source.assets]
+
+if NAME_DATA_ASSET in existing_data_asset_names:
+    data_asset = data_source.get_asset(NAME_DATA_ASSET)
+else:
+    data_asset = data_source.add_dataframe_asset(name=NAME_DATA_ASSET)
+
+# Batch definition
+existing_batch_definition = [batch.name for batch in data_asset.batch_definitions]
+
+if NAME_BATCH_DEF in existing_batch_definition:
+    batch_definition = data_asset.get_batch_definition(NAME_BATCH_DEF)
+else:
+    batch_definition = data_asset.add_batch_definition_whole_dataframe(NAME_BATCH_DEF)
 
 # -- 2. Configure expectation suite to be called over runtime data later
-expectation_suite = gx.ExpectationSuite(name=NAME_EXPECTATION_SUITE)
-expectation_suite = context.suites.add(expectation_suite)
+existing_suite_names = [s.name for s in context.suites.all()]
+
+if NAME_EXPECTATION_SUITE in existing_suite_names:
+    expectation_suite = context.suites.get(name=NAME_EXPECTATION_SUITE)
+else:
+    expectation_suite = context.suites.add(gx.ExpectationSuite(name=NAME_EXPECTATION_SUITE))
 
 # -- 2.1. Define table level expectations
 #         Simple want to validate that it contains all columns existing in PD dataframe.
@@ -83,18 +109,25 @@ validation_results = batch.validate(expectation_suite)
 # -- 3. BUNDLE SUITE and batch into validation definition and checkpoint w/ bundled
 # --    actions for easy execution later
 # It BUNDLES up definition validations and also follow-up actions to that.
-validation_definition = gx.ValidationDefinition(
-    data=batch_definition,
-    suite=expectation_suite,
-    name=NAME_VALIDATION_DEF,
-)
-_ = context.validation_definitions.add(validation_definition)
+
+# Validation Definition
+existing_validation_def_names = [vd.name for vd in context.validation_definitions.all()]
+
+if NAME_VALIDATION_DEF in existing_validation_def_names:
+    validation_definition = context.validation_definitions.get(NAME_VALIDATION_DEF)
+else:
+    validation_definition = gx.ValidationDefinition(
+        data=batch_definition,
+        suite=expectation_suite,
+        name=NAME_VALIDATION_DEF,
+    )
+    validation_definition = context.validation_definitions.add(validation_definition)
 
 # Based on the outcome of those validations do something
 # Notify the site builders of all data docs sites of a Data Context that a validation result
-# should be added to the data docs
+# should be added to the DATA DOCS
 
-# UpdateDataDocsAction ->
+# UpdateDataDocsAction ACTION LIST ->
 #   Updating the DataDocs is just one of the build-in actions.
 #   Generate a HTML file data_testing_gx_1/gx/uncommitted/data_docs/local_site/expectations/pandas_tutorial.html
 action_list = [
@@ -102,17 +135,28 @@ action_list = [
         name="update_all_data_docs",
     ),
 ]
-checkpoint = gx.Checkpoint(
-    name=NAME_CHECKPOINT,
-    validation_definitions=[validation_definition],
-    actions=action_list,
-    result_format={
-        "result_format": "COMPLETE",
-    },
-)
-_ = context.checkpoints.add(checkpoint)
+
+# Checkpoints Definition
+existing_checkpoints_names = [checkpoint.name for checkpoint in context.checkpoints.all()]
+
+if NAME_CHECKPOINT in existing_checkpoints_names:
+    # Delete checkpoints/<NAME_CHECKPOINT>.json
+    context.checkpoints.delete(NAME_CHECKPOINT)
+
+if NAME_CHECKPOINT not in existing_checkpoints_names:
+    checkpoint = gx.Checkpoint(
+        name=NAME_CHECKPOINT,
+        validation_definitions=[validation_definition],
+        actions=action_list,
+        result_format={
+            "result_format": "COMPLETE",
+        },
+    )
+
+# Adding checkpoint to checkpoints collection
+checkpoint_definition = context.checkpoints.add(checkpoint)
 
 # -- 4. Run checkpoint to validate if everything works properly
 file_identifier = FILE_CONFIGURE.split("/")[-1]
 runid = gx.RunIdentifier(run_name=f"Configuration run - {file_identifier}")
-results = checkpoint.run(batch_parameters=batch_parameters, run_id=runid)
+results = checkpoint_definition.run(batch_parameters=batch_parameters, run_id=runid)
