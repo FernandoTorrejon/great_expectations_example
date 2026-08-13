@@ -6,15 +6,15 @@
       "type": "update_data_docs"
     }
   ],
-  "id": "d755391b-21b0-4d2d-9815-2caf4ef910f1",
-  "name": "pandas",
+  "id": "401fef4b-e087-4fc9-b287-80067f55a2b4",
+  "name": "taxi_tutorial_checkpoint",
   "result_format": {
     "result_format": "COMPLETE"
   },
   "validation_definitions": [
     {
-      "id": "456bacf3-20ff-4d2a-94e4-60a5f4be4ecf",
-      "name": "pandas_validation"
+      "id": "033922f3-1323-407e-8daa-d8cb2c5d242e",
+      "name": "taxi_tutorial_validation"
     }
   ]
 }

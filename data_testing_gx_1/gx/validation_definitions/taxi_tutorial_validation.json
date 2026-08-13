@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "0da1c4fb-2910-4767-a93a-47e566214217",
+      "name": "taxi_tutorial_data"
+    },
+    "batch_definition": {
+      "id": "98d5aed7-293a-4643-a8d2-03b153bacddd",
+      "name": "taxi_tutorial_batch"
+    },
+    "datasource": {
+      "id": "066f4a72-7bdc-4fe3-bb97-de0a6f1c0bcd",
+      "name": "pandas_taxi"
+    }
+  },
+  "id": "033922f3-1323-407e-8daa-d8cb2c5d242e",
+  "name": "taxi_tutorial_validation",
+  "suite": {
+    "id": "8b2ef136-d587-4a2f-b0f6-5871c3b38536",
+    "name": "taxi_tutorial_suite"
+  }
+}

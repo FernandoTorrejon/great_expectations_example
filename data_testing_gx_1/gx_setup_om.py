@@ -1,18 +1,29 @@
 import great_expectations as gx
 import pandas as pd
+import os
+from great_expectations.checkpoint import UpdateDataDocsAction
+
+from typing import Literal
+from metadata.great_expectations.action1xx import OpenMetadataValidationAction1xx
+from gx_custom_actions import OpenMetadataValidationActionFixed
 
 # -- Set GX constants for artifact creation
-NAME_DATA_SOURCE = "pandas"
-NAME_DATA_ASSET = "tutorial_data"
-NAME_BATCH_DEF = "pandas_tutorial"
-NAME_EXPECTATION_SUITE = "pandas_tutorial"
-NAME_VALIDATION_DEF = "pandas_validation"
-NAME_CHECKPOINT = "pandas"
+NAME_DATA_SOURCE       = "pandas_aemet"
+NAME_DATA_ASSET        = "aemet_prediction_data"
+NAME_BATCH_DEF         = "aemet_prediction_batch"
+NAME_EXPECTATION_SUITE = "aemet_prediction_suite"
+NAME_VALIDATION_DEF    = "aemet_prediction_validation"
+NAME_CHECKPOINT_OM     = "aemet_prediction_checkpoint"
 
-FILE_CONFIGURE = "data/yellow_tripdata_2021-11.csv"
+# CSV Data que mapea la estructura de la tabla
+#   database_service_name="PlatformEntityDatabaseService",
+#   database_name="PlatformEntityDatabase",
+#   schema_name="PlatformEntityDatabaseSchema",
+#   table_name="AEMET_prediction",
+FILE_CONFIGURE = "data/AEMET_prediction_sample.csv"
 
 # -- Load data for configuration
-df_configure = pd.read_csv(FILE_CONFIGURE)
+df_configure = pd.read_csv(FILE_CONFIGURE, dtype={"value": str})
 
 #
 # Creation EXPECTATIONS SUITE to run it over our TEST DATASET
@@ -21,13 +32,47 @@ df_configure = pd.read_csv(FILE_CONFIGURE)
 # -- 1. Initialize GX for configuration & set up in-memory source
 context = gx.get_context(mode="file")
 
-data_source = context.data_sources.add_pandas(name=NAME_DATA_SOURCE)
-data_asset = data_source.add_dataframe_asset(name=NAME_DATA_ASSET)
-batch_definition = data_asset.add_batch_definition_whole_dataframe(NAME_BATCH_DEF)
+# -- 2. Register data_sources, data_asset, batch_definition
+
+# Data Sources
+existing_data_sources = list(context.data_sources.all())
+
+if NAME_DATA_SOURCE in existing_data_sources:
+    data_source = context.data_sources.get(name=NAME_DATA_SOURCE)
+else:
+    data_source = context.data_sources.add_pandas(name=NAME_DATA_SOURCE)
+
+# Data Asset
+existing_data_asset_names = [asset.name for asset in data_source.assets]
+
+if NAME_DATA_ASSET in existing_data_asset_names:
+    data_asset = data_source.get_asset(NAME_DATA_ASSET)
+else:
+    data_asset = data_source.add_dataframe_asset(name=NAME_DATA_ASSET)
+
+# Batch definition
+existing_batch_definition = [batch.name for batch in data_asset.batch_definitions]
+
+if NAME_BATCH_DEF in existing_batch_definition:
+    batch_definition = data_asset.get_batch_definition(NAME_BATCH_DEF)
+else:
+    batch_definition = data_asset.add_batch_definition_whole_dataframe(NAME_BATCH_DEF)
 
 # -- 2. Configure expectation suite to be called over runtime data later
-expectation_suite = gx.ExpectationSuite(name=NAME_EXPECTATION_SUITE)
-expectation_suite = context.suites.add(expectation_suite)
+existing_suite_names = [s.name for s in context.suites.all()]
+
+if NAME_EXPECTATION_SUITE in existing_suite_names:
+    expectation_suite = context.suites.get(name=NAME_EXPECTATION_SUITE)
+
+    # Remove OLD existing expectations
+    expectation_suite.expectations = []
+
+    # Add new expectations to avoid conflict across different execution
+    expectation_suite.save()
+else:
+    expectation_suite = context.suites.add(
+        gx.ExpectationSuite(name=NAME_EXPECTATION_SUITE)
+    )
 
 # -- 2.1. Define table level expectations
 #         Simple want to validate that it contains all columns existing in PD dataframe.
@@ -36,11 +81,20 @@ expectation = gx.expectations.ExpectTableColumnsToMatchSet(column_set=columns)
 expectation_suite.add_expectation(expectation)
 
 # -- 2.2. Define column level expectations
-# -- 2.2.1. Ensure vendor ID is either 1 or 2
-expected_values = [1, 2]
+
+# -- 2.2.1. Ensure "type" only contains known measurement categories
+expected_types = ["temperature", "precipitation", "humidity", "wind_speed", "pressure"]
 expectation = gx.expectations.ExpectColumnValuesToBeInSet(
-    column="VendorID",
-    value_set=expected_values,
+    column="type",
+    value_set=expected_types,
+)
+expectation_suite.add_expectation(expectation)
+
+# -- 2.2.1b. Ensure "unit" only contains known measurement units
+expected_units = ["C", "mm", "%", "km/h", "hPa"]
+expectation = gx.expectations.ExpectColumnValuesToBeInSet(
+    column="unit",
+    value_set=expected_units,
 )
 expectation_suite.add_expectation(expectation)
 
@@ -49,29 +103,94 @@ for column in columns:
     expectation = gx.expectations.ExpectColumnValuesToNotBeNull(column=column)
     expectation_suite.add_expectation(expectation)
 
-# -- 2.2.3. Validate that pickup and dropoff datetimes are in the correct format
-date_columns = ["tpep_pickup_datetime", "tpep_dropoff_datetime"]
-DATE_PATTERN = (
-    r"^(?:19|20)\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01]) "
-    r"(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d$"
+# -- 2.2.3. Validate that "date" and "timestamp" are in the correct format
+DATE_ONLY_PATTERN = r"^(?:19|20)\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$"
+TIMESTAMP_ISO_PATTERN = (
+    r"^(?:19|20)\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])"
+    r"T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?$"
 )
-for date_column in date_columns:
-    expectation = gx.expectations.ExpectColumnValuesToMatchRegex(
-        column=date_column,
-        regex=DATE_PATTERN,
-    )
-    expectation_suite.add_expectation(expectation)
 
-# -- 2.2.4. Validate non-zero columns (not negative column value)
+expectation = gx.expectations.ExpectColumnValuesToMatchRegex(
+    column="date",
+    regex=DATE_ONLY_PATTERN,
+)
+expectation_suite.add_expectation(expectation)
+
+expectation = gx.expectations.ExpectColumnValuesToMatchRegex(
+    column="timestamp",
+    regex=TIMESTAMP_ISO_PATTERN,
+)
+expectation_suite.add_expectation(expectation)
+
+# -- 2.2.4. Validate non-negative / positive numeric columns
 numeric_columns = [
-    "passenger_count",
-    "trip_distance",
-    "tip_amount",
+    "year",
+    "yearMonth",
+    "idLocation",
+    "timestampMillis",
 ]
 for numeric_column in numeric_columns:
     expectation = gx.expectations.ExpectColumnValuesToBeBetween(
         column=numeric_column,
         min_value=0,
+    )
+    expectation_suite.add_expectation(expectation)
+
+# -- 2.2.5. Validate "year" is within a reasonable range
+expectation = gx.expectations.ExpectColumnValuesToBeBetween(
+    column="year",
+    min_value=2000,
+    max_value=2100,
+)
+expectation_suite.add_expectation(expectation)
+
+# -- 2.2.6. Validate "value" is a numeric string (positive or negative decimal)
+VALUE_NUMERIC_PATTERN = r"^-?\d+(\.\d+)?$"
+expectation = gx.expectations.ExpectColumnValuesToMatchRegex(
+    column="value",
+    regex=VALUE_NUMERIC_PATTERN,
+)
+expectation_suite.add_expectation(expectation)
+
+# -- 2.2.7. Validate data types per column
+expected_types = {
+    "date": "str",
+    "year": "int64",
+    "yearMonth": "int64",
+    "idLocation": "int64",
+    "name": "str",
+    "province": "str",
+    "timestampMillis": "int64",
+    "timestamp": "str",
+    "value": "str",
+    "type": "str",
+    "unit": "str",
+}
+for column, dtype in expected_types.items():
+    expectation = gx.expectations.ExpectColumnValuesToBeOfType(
+        column=column,
+        type_=dtype,
+    )
+    expectation_suite.add_expectation(expectation)
+
+# -- 2.2.8. Validate "date" always has the expected length (YYYY-MM-DD = 10 chars)
+expectation = gx.expectations.ExpectColumnValueLengthsToEqual(
+    column="date",
+    value=10,
+)
+expectation_suite.add_expectation(expectation)
+
+# -- 2.2.9. Ensure no duplicate measurement for the same day/location/type
+expectation = gx.expectations.ExpectCompoundColumnsToBeUnique(
+    column_list=["date", "idLocation", "type"],
+)
+expectation_suite.add_expectation(expectation)
+
+# -- 2.2.10. Ensure "name" and "province" are never empty strings
+for text_column in ["name", "province"]:
+    expectation = gx.expectations.ExpectColumnValueLengthsToBeBetween(
+        column=text_column,
+        min_value=1,
     )
     expectation_suite.add_expectation(expectation)
 
@@ -83,40 +202,70 @@ validation_results = batch.validate(expectation_suite)
 # -- 3. BUNDLE SUITE and batch into validation definition and checkpoint w/ bundled
 # --    actions for easy execution later
 # It BUNDLES up definition validations and also follow-up actions to that.
-validation_definition = gx.ValidationDefinition(
-    data=batch_definition,
-    suite=expectation_suite,
-    name=NAME_VALIDATION_DEF,
-)
-_ = context.validation_definitions.add(validation_definition)
 
-# Action List combinando GX 1.x y OpenMetadata
+# Validation definition
+existing_validation_def_names = [vd.name for vd in context.validation_definitions.all()]
+
+if NAME_VALIDATION_DEF in existing_validation_def_names:
+    validation_definition = context.validation_definitions.get(NAME_VALIDATION_DEF)
+else:
+    validation_definition = gx.ValidationDefinition(
+        data=batch_definition,
+        suite=expectation_suite,
+        name=NAME_VALIDATION_DEF,
+    )
+    validation_definition = context.validation_definitions.add(validation_definition)
+
+# Location config.yml
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+config_file_path = os.path.join(BASE_DIR, "config")
+
+# UpdateDataDocsAction ACTION LIST ->
+#   Notify the site builders of all data docs sites of a Data Context that a validation result
+#     should be added to the DATA DOCS
+#   Updating the DataDocs is just one of the build-in actions.
+#   Generate a HTML file data_testing_gx_1/gx/uncommitted/data_docs/local_site/expectations/pandas_tutorial.html
+
+# OpenMetadataValidationAction ACTION LIST ->
+#   OpenMetadata para GX 1.x
 action_list = [
-    # Accion nativa para actualizar Data Docs en GX 1.x
-    {
-        "name": "update_all_data_docs",
-        "action": {
-            "class_name": "UpdateDataDocsAction"
-        }
-    },
+    # Acción nativa para actualizar Data Docs en GX 1.x
+    UpdateDataDocsAction(
+        name="update_all_data_docs",
+    ),
 
-    # Accion externa de OpenMetadata
-    {
-        "name": "openmetadata_validation_action",
-        "action": {
-            "module_name": "metadata.great_expectations.action",
-            "class_name": "OpenMetadataValidationAction",
-            "config_file_path": "data_testing_gx_1/config/config.yaml",
-            "database_service_name": "tu_servicio_en_om",
-            "database_name": "nombre_bd",
-            "schema_name": "nombre_esquema"
-        }
-    }
+    # Acción externa de OpenMetadata (GX 1.x)
+    #
+    # Get all fields key names for OpenMetadataValidationAction1xx
+    # python -c "from metadata.great_expectations.action1xx import OpenMetadataValidationAction1xx; print(OpenMetadataValidationAction1xx.__fields__.keys())"
+    # OpenMetadataValidationAction1xx(
+    #    config_file_path=config_file_path,
+    #    database_service_name = "PlatformEntityDatabaseService",
+    #    database_name = "PlatformEntityDatabase",
+    #    schema_name="PlatformEntityDatabaseSchema",
+    #    table_name="AEMET_prediction",
+    #)
+
+    # Fix error schema_name and table_name in OpenMetadataValidationAction1xx
+    # https://github.com/open-metadata/OpenMetadata/issues/22929
+    OpenMetadataValidationActionFixed(   # ← antes era OpenMetadataValidationAction1xx
+        config_file_path=config_file_path,
+        database_service_name="PlatformEntityDatabaseService",
+        database_name="PlatformEntityDatabase",
+        schema_name="PlatformEntityDatabaseSchema",
+        table_name="AEMET_prediction",
+    ),
 ]
 
-# Creacion del Checkpoint moderno en GX 1.x
+# List of checkpoints linked to context
+existing_checkpoint_names = [checkpoint.name for checkpoint in context.checkpoints.all()]
+
+if NAME_CHECKPOINT_OM in existing_checkpoint_names:
+    context.checkpoints.delete(NAME_CHECKPOINT_OM)
+
+# Creación del Checkpoint moderno en GX 1.x
 checkpoint = gx.Checkpoint(
-    name=NAME_CHECKPOINT,
+    name=NAME_CHECKPOINT_OM,
     validation_definitions=[validation_definition],
     actions=action_list,
     result_format={

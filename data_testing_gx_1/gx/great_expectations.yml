@@ -93,5 +93,29 @@ fluent_datasources:
           pandas_tutorial:
             id: b34249fd-96a2-46a0-bbc1-2a575b83a3a9
             partitioner:
+  pandas_taxi:
+    type: pandas
+    id: 066f4a72-7bdc-4fe3-bb97-de0a6f1c0bcd
+    assets:
+      taxi_tutorial_data:
+        type: dataframe
+        id: 0da1c4fb-2910-4767-a93a-47e566214217
+        batch_metadata: {}
+        batch_definitions:
+          taxi_tutorial_batch:
+            id: 98d5aed7-293a-4643-a8d2-03b153bacddd
+            partitioner:
+  pandas_aemet:
+    type: pandas
+    id: 35ef5057-e2fd-45ab-9de1-d106df664aca
+    assets:
+      aemet_prediction_data:
+        type: dataframe
+        id: 005232d8-1394-44aa-aa15-156e416b798f
+        batch_metadata: {}
+        batch_definitions:
+          aemet_prediction_batch:
+            id: 29c33baa-439a-423d-b57f-523a7e4c0977
+            partitioner:
 analytics_enabled: true
 data_context_id: 4d4512c7-83f8-43a3-b463-36b80b7d9768

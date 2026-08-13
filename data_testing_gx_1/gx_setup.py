@@ -1,13 +1,15 @@
 import great_expectations as gx
 import pandas as pd
+from metadata.great_expectations.action1xx import OpenMetadataValidationAction1xx
+from gx_custom_actions import OpenMetadataValidationActionFixed
 
 # -- Set GX constants for artifact creation
-NAME_DATA_SOURCE = "pandas"
-NAME_DATA_ASSET = "tutorial_data"
-NAME_BATCH_DEF = "pandas_tutorial"
-NAME_EXPECTATION_SUITE = "pandas_tutorial"
-NAME_VALIDATION_DEF = "pandas_validation"
-NAME_CHECKPOINT = "pandas"
+NAME_DATA_SOURCE       = "pandas_taxi"
+NAME_DATA_ASSET        = "taxi_tutorial_data"
+NAME_BATCH_DEF         = "taxi_tutorial_batch"
+NAME_EXPECTATION_SUITE = "taxi_tutorial_suite"
+NAME_VALIDATION_DEF    = "taxi_tutorial_validation"
+NAME_CHECKPOINT        = "taxi_tutorial_checkpoint"
 
 FILE_CONFIGURE = "data/yellow_tripdata_2021-11.csv"
 
@@ -136,27 +138,25 @@ action_list = [
     ),
 ]
 
-# Checkpoints Definition
-existing_checkpoints_names = [checkpoint.name for checkpoint in context.checkpoints.all()]
+# List of checkpoints linked to context
+existing_checkpoint_names = [checkpoint.name for checkpoint in context.checkpoints.all()]
 
-if NAME_CHECKPOINT in existing_checkpoints_names:
-    # Delete checkpoints/<NAME_CHECKPOINT>.json
+# Checkpoints Definition
+if NAME_CHECKPOINT in existing_checkpoint_names:
     context.checkpoints.delete(NAME_CHECKPOINT)
 
-if NAME_CHECKPOINT not in existing_checkpoints_names:
-    checkpoint = gx.Checkpoint(
-        name=NAME_CHECKPOINT,
-        validation_definitions=[validation_definition],
-        actions=action_list,
-        result_format={
-            "result_format": "COMPLETE",
-        },
-    )
-
-# Adding checkpoint to checkpoints collection
-checkpoint_definition = context.checkpoints.add(checkpoint)
+# Creación del Checkpoint moderno en GX 1.x
+checkpoint = gx.Checkpoint(
+    name=NAME_CHECKPOINT,
+    validation_definitions=[validation_definition],
+    actions=action_list,
+    result_format={
+        "result_format": "COMPLETE",
+    },
+)
+_ = context.checkpoints.add(checkpoint)
 
 # -- 4. Run checkpoint to validate if everything works properly
 file_identifier = FILE_CONFIGURE.split("/")[-1]
 runid = gx.RunIdentifier(run_name=f"Configuration run - {file_identifier}")
-results = checkpoint_definition.run(batch_parameters=batch_parameters, run_id=runid)
+results = checkpoint.run(batch_parameters=batch_parameters, run_id=runid)

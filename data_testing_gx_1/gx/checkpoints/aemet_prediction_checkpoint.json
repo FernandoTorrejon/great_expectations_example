@@ -1,0 +1,30 @@
+{
+  "actions": [
+    {
+      "name": "update_all_data_docs",
+      "site_names": [],
+      "type": "update_data_docs"
+    },
+    {
+      "config_file_path": "C:\\development\\great-expectations-examples\\data_testing_gx_1\\config",
+      "database_name": "PlatformEntityDatabase",
+      "database_service_name": "PlatformEntityDatabaseService",
+      "name": "OpenMetadataValidationAction",
+      "ometa_conn": null,
+      "schema_name": "PlatformEntityDatabaseSchema",
+      "table_name": "AEMET_prediction",
+      "type": "open_metadata_validation_action_fixed"
+    }
+  ],
+  "id": "72368f0c-cd5f-4694-a03b-0c0bf090dc3d",
+  "name": "aemet_prediction_checkpoint",
+  "result_format": {
+    "result_format": "COMPLETE"
+  },
+  "validation_definitions": [
+    {
+      "id": "942700b1-a5a3-42d4-b62d-a91010a2149d",
+      "name": "aemet_prediction_validation"
+    }
+  ]
+}
