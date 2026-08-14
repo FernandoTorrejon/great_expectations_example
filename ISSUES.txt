@@ -1,2 +1,42 @@
 # Support add_pandas and add_query_asset checks from Great Expectations
-https://github.com/open-metadata/OpenMetadata/issues/22929
+
+# Issue 1
+# Lab environment
+# https://lab.indramindplatform.com/controlpanel/module/open-metadata/show (version 1.9.11.9)
+
+FIXES #22929: Expands Great Expectations action support opem-metadata/OpenMetadata Tag 1.12.0-release
+              (https://github.com/open-metadata/OpenMetadata/issues/22929)
+
+    requirements-lab -> Server version is 1.9.11.9 vs. Client version 1.9.11.9
+    requirements-qa  -> Server version is 1.13.1 vs. Client version 1.13.1
+
+    Workaround:
+
+        Python file: gx_custom_actions.py
+        Class Neme: OpenMetadataValidationActionFixed(OpenMetadataValidationAction1xx):
+
+        Doc: Same behaviour as OpenMetadataValidationAction1xx class except always use self.table_name/schema_name
+             instead of batch_spec (OM version not include FIX changes Tag 1.12.0-release).
+
+# Issue 2
+# Lab & QA environment
+
+    Action List: OpenMetadataValidationActionTableNotFound(
+                        config_file_path=config_file_path,
+                        database_service_name = "PlatformEntityDatabaseService",
+                        database_name = "PlatformEntityDatabase",
+                        schema_name="PlatformEntityDatabaseSchema",
+                        table_name="AEMET_prediction",
+                     ),
+
+    Default behaviour of OpenMetadataValidationAction1xx class by design, its not a problem of Great Expectations ->
+    If database_service_name.database_name.schema_name.table_name doesnt exist in OM,
+    by default OpenMetadataValidationAction1xx class not raise any error to the user.
+
+    Workaround:
+
+        Python file: gx_custom_actions.py
+        Class Neme: OpenMetadataValidationActionTableNotFound(OpenMetadataValidationAction1xx):
+
+        Doc: Same behaviour as OpenMetadataValidationAction1xx class except if table name doesnt exist in OpenMetadata,
+             instead of finishing successfully (silent mode), raise an exception to be capture upstream in gx classes.
