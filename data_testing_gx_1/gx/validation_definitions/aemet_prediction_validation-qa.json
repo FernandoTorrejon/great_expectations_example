@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "ac81d53a-bd7b-4f01-b819-a38bbc6f8cc9",
+      "name": "aemet_prediction_data-qa"
+    },
+    "batch_definition": {
+      "id": "d1d1f690-ec42-4112-911e-8cb1a504d0c9",
+      "name": "aemet_prediction_batch-qa"
+    },
+    "datasource": {
+      "id": "0b02fb2e-560f-428e-b1e2-f211de547368",
+      "name": "pandas_aemet-qa"
+    }
+  },
+  "id": "37bda0b9-e43c-4f9c-8a85-1c2d6991b63b",
+  "name": "aemet_prediction_validation-qa",
+  "suite": {
+    "id": "f27273a2-7995-4dad-8de8-e1a65e00c94f",
+    "name": "aemet_prediction_suite-qa"
+  }
+}

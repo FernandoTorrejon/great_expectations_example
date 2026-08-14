@@ -1,0 +1,396 @@
+{
+  "expectations": [
+    {
+      "id": "d62ab474-b9a3-4551-bbea-f77fd0d9ebcc",
+      "kwargs": {
+        "column_set": [
+          "date",
+          "year",
+          "yearMonth",
+          "idLocation",
+          "name",
+          "province",
+          "timestampMillis",
+          "timestamp",
+          "value",
+          "type",
+          "unit"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_table_columns_to_match_set"
+    },
+    {
+      "id": "88cff0eb-3c2e-4a6b-997a-78de49d02911",
+      "kwargs": {
+        "column": "type",
+        "value_set": [
+          "temperature",
+          "precipitation",
+          "humidity",
+          "wind_speed",
+          "pressure"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "829f8a9c-bd5e-4a3b-9110-69746f768ef6",
+      "kwargs": {
+        "column": "unit",
+        "value_set": [
+          "C",
+          "mm",
+          "%",
+          "km/h",
+          "hPa"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "cb56629c-d8eb-42a2-8473-0b77b5fa0c8a",
+      "kwargs": {
+        "column": "date"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "9ae8f27c-4fdb-4bb6-854b-d8c551747528",
+      "kwargs": {
+        "column": "year"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "70801078-6be9-46ab-9268-dd280fd28c81",
+      "kwargs": {
+        "column": "yearMonth"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "e3e0f207-9c4b-46b2-bb6a-008495f0cbed",
+      "kwargs": {
+        "column": "idLocation"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "24c9bd2b-03a5-4f55-98d4-748406b7c3be",
+      "kwargs": {
+        "column": "name"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "00f2a57b-b916-4dcb-a031-6a1499b8fe9c",
+      "kwargs": {
+        "column": "province"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "7c2dde67-95e8-4515-9ed1-82068c988dd4",
+      "kwargs": {
+        "column": "timestampMillis"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "726565c4-103f-4151-b24d-773e544e45f1",
+      "kwargs": {
+        "column": "timestamp"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "c01a1e7a-c278-4dfa-a64d-62e7256d6425",
+      "kwargs": {
+        "column": "value"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "f20dde72-62af-405c-a6af-41891940acc0",
+      "kwargs": {
+        "column": "type"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "f314acad-ed20-4eb3-967b-82ec34da373a",
+      "kwargs": {
+        "column": "unit"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "8fca553c-9127-4f74-badb-2002c060c45d",
+      "kwargs": {
+        "column": "date",
+        "regex": "^(?:19|20)\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_match_regex"
+    },
+    {
+      "id": "88349ff1-3332-4a49-bb44-ca21509b0715",
+      "kwargs": {
+        "column": "timestamp",
+        "regex": "^(?:19|20)\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?$"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_match_regex"
+    },
+    {
+      "id": "8b95da45-45c8-4ffa-a24a-8f4aa5cf010e",
+      "kwargs": {
+        "column": "year",
+        "min_value": 0.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "d8f31b8c-6914-4af2-b5ad-ea39032f881a",
+      "kwargs": {
+        "column": "yearMonth",
+        "min_value": 0.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "d5b92b82-afc2-471b-9110-0f9607e98ca2",
+      "kwargs": {
+        "column": "idLocation",
+        "min_value": 0.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "49f3af6d-ef48-43eb-aaca-360810aa0e6c",
+      "kwargs": {
+        "column": "timestampMillis",
+        "min_value": 0.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "1aeb3a36-d7c8-4254-b18d-dfe0fbf1b60e",
+      "kwargs": {
+        "column": "year",
+        "max_value": 2100.0,
+        "min_value": 2000.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "282217e1-08ef-42c0-9561-aefe000251f6",
+      "kwargs": {
+        "column": "value",
+        "regex": "^-?\\d+(\\.\\d+)?$"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_match_regex"
+    },
+    {
+      "id": "9dbc8c56-eae3-4403-b8d1-a5d66eaf93c9",
+      "kwargs": {
+        "column": "date",
+        "type_": "str"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "1ecd4b7f-144e-4178-adbe-e83cb0ce77bd",
+      "kwargs": {
+        "column": "year",
+        "type_": "int64"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "461f79cc-8dd8-45eb-b5d8-04828d913b24",
+      "kwargs": {
+        "column": "yearMonth",
+        "type_": "int64"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "3a88944a-85fd-42d0-8c5f-814820357895",
+      "kwargs": {
+        "column": "idLocation",
+        "type_": "int64"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "366ee0eb-5bd1-439a-9ac3-f0d19e22c501",
+      "kwargs": {
+        "column": "name",
+        "type_": "str"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "d50ddf36-d3ac-47cb-8c49-a953b9bbbe6a",
+      "kwargs": {
+        "column": "province",
+        "type_": "str"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "3af62ac7-eee2-4dca-b908-19747b4c55ae",
+      "kwargs": {
+        "column": "timestampMillis",
+        "type_": "int64"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "b49503ca-8f4e-47fc-b0f8-830162d1eb74",
+      "kwargs": {
+        "column": "timestamp",
+        "type_": "str"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "0360c5f9-4788-4710-909d-8ff71bdee174",
+      "kwargs": {
+        "column": "value",
+        "type_": "str"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "4288c1e2-de45-4acb-b855-78642cbc1917",
+      "kwargs": {
+        "column": "type",
+        "type_": "str"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "5c5b8375-0b7e-4b76-8d75-40221075c294",
+      "kwargs": {
+        "column": "unit",
+        "type_": "str"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_of_type"
+    },
+    {
+      "id": "14a67558-701e-4e6f-9fce-bad9df144c86",
+      "kwargs": {
+        "column": "date",
+        "value": 10.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_value_lengths_to_equal"
+    },
+    {
+      "id": "5520dcd2-9d0b-4464-8058-f101e2c671ea",
+      "kwargs": {
+        "column_list": [
+          "date",
+          "idLocation",
+          "type"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_compound_columns_to_be_unique"
+    },
+    {
+      "id": "e7fc0f58-963b-4886-abd9-6197aa2a58c1",
+      "kwargs": {
+        "column": "name",
+        "min_value": 1
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_value_lengths_to_be_between"
+    },
+    {
+      "id": "76f2ffd8-1b00-46c0-a140-3bf83d23ea0b",
+      "kwargs": {
+        "column": "province",
+        "min_value": 1
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_value_lengths_to_be_between"
+    }
+  ],
+  "id": "b2c3b47b-8a46-4b21-a4ac-849aaf245696",
+  "meta": {
+    "great_expectations_version": "1.20.0"
+  },
+  "name": "aemet_prediction_suite-lab",
+  "notes": null
+}

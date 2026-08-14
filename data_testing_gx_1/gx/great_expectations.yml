@@ -117,5 +117,29 @@ fluent_datasources:
           aemet_prediction_batch:
             id: 29c33baa-439a-423d-b57f-523a7e4c0977
             partitioner:
+  pandas_aemet-qa:
+    type: pandas
+    id: 0b02fb2e-560f-428e-b1e2-f211de547368
+    assets:
+      aemet_prediction_data-qa:
+        type: dataframe
+        id: ac81d53a-bd7b-4f01-b819-a38bbc6f8cc9
+        batch_metadata: {}
+        batch_definitions:
+          aemet_prediction_batch-qa:
+            id: d1d1f690-ec42-4112-911e-8cb1a504d0c9
+            partitioner:
+  pandas_aemet-lab:
+    type: pandas
+    id: 556110ec-1ef8-4084-87d3-cf3d15d6c286
+    assets:
+      aemet_prediction_data-lab:
+        type: dataframe
+        id: 7a647c60-1fb0-48cc-a77d-ccde310413a9
+        batch_metadata: {}
+        batch_definitions:
+          aemet_prediction_batch-lab:
+            id: 7c516e3f-02cb-4c30-8e2f-11bcb7f94127
+            partitioner:
 analytics_enabled: true
 data_context_id: 4d4512c7-83f8-43a3-b463-36b80b7d9768

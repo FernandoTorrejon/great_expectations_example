@@ -1,0 +1,5 @@
+great-expectations~=1.0
+openmetadata-ingestion[great-expectations-1xx]==1.13.1
+pandas
+ipykernel
+cachetools

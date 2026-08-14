@@ -2,18 +2,17 @@ import great_expectations as gx
 import pandas as pd
 import os
 from great_expectations.checkpoint import UpdateDataDocsAction
-
-from typing import Literal
-from metadata.great_expectations.action1xx import OpenMetadataValidationAction1xx
+# from metadata.great_expectations.action1xx import OpenMetadataValidationAction1xx
+from gx_custom_actions import OpenMetadataValidationActionTableNotFound
 from gx_custom_actions import OpenMetadataValidationActionFixed
 
 # -- Set GX constants for artifact creation
-NAME_DATA_SOURCE       = "pandas_aemet"
-NAME_DATA_ASSET        = "aemet_prediction_data"
-NAME_BATCH_DEF         = "aemet_prediction_batch"
-NAME_EXPECTATION_SUITE = "aemet_prediction_suite"
-NAME_VALIDATION_DEF    = "aemet_prediction_validation"
-NAME_CHECKPOINT_OM     = "aemet_prediction_checkpoint"
+NAME_DATA_SOURCE       = "pandas_aemet-qa"
+NAME_DATA_ASSET        = "aemet_prediction_data-qa"
+NAME_BATCH_DEF         = "aemet_prediction_batch-qa"
+NAME_EXPECTATION_SUITE = "aemet_prediction_suite-qa"
+NAME_VALIDATION_DEF    = "aemet_prediction_validation-qa"
+NAME_CHECKPOINT_OM     = "aemet_prediction_checkpoint-qa"
 
 # CSV Data que mapea la estructura de la tabla
 #   database_service_name="PlatformEntityDatabaseService",
@@ -218,7 +217,8 @@ else:
 
 # Location config.yml
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-config_file_path = os.path.join(BASE_DIR, "config")
+ENVIRONMENT = os.environ.get("GX_ENVIRONMENT", "qa")  # lab o qa
+config_file_path = os.path.join(BASE_DIR, "config", ENVIRONMENT)
 
 # UpdateDataDocsAction ACTION LIST ->
 #   Notify the site builders of all data docs sites of a Data Context that a validation result
@@ -246,22 +246,34 @@ action_list = [
     #    table_name="AEMET_prediction",
     #)
 
+    # Fix default behaviour if table name doesnt exists in OM, logic finished successfully (not raise any error)
+    OpenMetadataValidationActionTableNotFound(
+       config_file_path=config_file_path,
+       database_service_name = "PlatformEntityDatabaseService",
+       database_name = "PlatformEntityDatabase",
+       schema_name="PlatformEntityDatabaseSchema",
+       table_name="AEMET_prediction",
+    ),
+
     # Fix error schema_name and table_name in OpenMetadataValidationAction1xx
     # https://github.com/open-metadata/OpenMetadata/issues/22929
-    OpenMetadataValidationActionFixed(   # ← antes era OpenMetadataValidationAction1xx
-        config_file_path=config_file_path,
-        database_service_name="PlatformEntityDatabaseService",
-        database_name="PlatformEntityDatabase",
-        schema_name="PlatformEntityDatabaseSchema",
-        table_name="AEMET_prediction",
-    ),
+    # OpenMetadataValidationActionFixed(   # ← antes era OpenMetadataValidationAction1xx
+    #    config_file_path=config_file_path,
+    #    database_service_name="PlatformEntityDatabaseService",
+    #    database_name="PlatformEntityDatabase",
+    #    schema_name="PlatformEntityDatabaseSchema",
+    #    table_name="AEMET_prediction",
+    # ),
 ]
 
 # List of checkpoints linked to context
 existing_checkpoint_names = [checkpoint.name for checkpoint in context.checkpoints.all()]
+print("Checkpoints existentes:", existing_checkpoint_names)
 
 if NAME_CHECKPOINT_OM in existing_checkpoint_names:
+    print(f"Borrando {NAME_CHECKPOINT_OM}...")
     context.checkpoints.delete(NAME_CHECKPOINT_OM)
+    print("Borrado OK")
 
 # Creación del Checkpoint moderno en GX 1.x
 checkpoint = gx.Checkpoint(
@@ -272,7 +284,7 @@ checkpoint = gx.Checkpoint(
         "result_format": "COMPLETE",
     },
 )
-_ = context.checkpoints.add(checkpoint)
+_ = context.checkpoints.add_or_update(checkpoint)
 
 # Ejecucion del Checkpoint
 file_identifier = FILE_CONFIGURE.split("/")[-1]
