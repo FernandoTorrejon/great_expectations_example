@@ -15,13 +15,14 @@ Steps:
 
 SetUp GX environment --> Connect to Data --> Define expectations --> Run validations
 
-Configuration file:
+Configuration file
+------------------
 
-    /config/lab/config.yaml
+    > /config/lab/config.yaml (endpoint OpenMetadata LAB)
 
         hostPort: https://omd-lab.indramindplatform.com/api
 
-    /config/qa/config.yaml
+    > /config/qa/config.yaml (endpoint OpenMetadata QA)
 
         hostPort: https://omd-qa.indramindplatform.com/api
 
