@@ -17,7 +17,7 @@
       "type": "open_metadata_validation_action_strict"
     }
   ],
-  "id": "17b501d0-2183-49ff-a01b-f2e2d839cd2e",
+  "id": "b2263b2f-2aff-4e06-8ef5-aa4fc7477951",
   "name": "aemet_prediction_checkpoint-qa",
   "result_format": {
     "result_format": "COMPLETE"

@@ -4,6 +4,7 @@ import os
 from great_expectations.checkpoint import UpdateDataDocsAction
 #from metadata.great_expectations.action1xx import OpenMetadataValidationAction1xx
 from gx_custom_actions import OpenMetadataValidationActionFixed
+from metadata.ingestion.ometa.client import APIError
 
 # -- Set GX constants for artifact creation
 NAME_DATA_SOURCE       = "pandas_aemet-lab"
@@ -197,6 +198,12 @@ batch_parameters = {"dataframe": df_configure}
 batch = batch_definition.get_batch(batch_parameters=batch_parameters)
 validation_results = batch.validate(expectation_suite)
 
+# Print all expectation_config type and its results
+print(f"Total Expectations: {len(validation_results.results)}\n")
+
+for expectation_result in validation_results.results:
+    print(f"Validation {expectation_result.expectation_config.type} -> {expectation_result.success}")
+
 # -- 3. BUNDLE SUITE and batch into validation definition and checkpoint w/ bundled
 # --    actions for easy execution later
 # It BUNDLES up definition validations and also follow-up actions to that.
@@ -280,4 +287,11 @@ _ = context.checkpoints.add_or_update(checkpoint)
 # Ejecucion del Checkpoint
 file_identifier = FILE_CONFIGURE.split("/")[-1]
 runid = gx.RunIdentifier(run_name=f"Configuration run - {file_identifier}")
-results = checkpoint.run(batch_parameters=batch_parameters, run_id=runid)
+
+try:
+    results = checkpoint.run(batch_parameters=batch_parameters, run_id=runid)
+except APIError as e:
+    if e.status_code == 401:
+        print("Error: Open Metadata JDK token has expired or is invalid. Try to generate a new one and update config.yml file.")
+    else:
+        print(f"Error: Open Metadata API Error (status {e.status_code}): {e}")

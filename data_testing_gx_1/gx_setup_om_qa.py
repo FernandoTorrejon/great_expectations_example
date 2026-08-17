@@ -198,6 +198,12 @@ batch_parameters = {"dataframe": df_configure}
 batch = batch_definition.get_batch(batch_parameters=batch_parameters)
 validation_results = batch.validate(expectation_suite)
 
+# Print all expectation_config type and its results
+print(f"Total Expectations: {len(validation_results.results)}\n")
+
+for expectation_result in validation_results.results:
+    print(f"Validation {expectation_result.expectation_config.type} -> {expectation_result.success}")
+
 # -- 3. BUNDLE SUITE and batch into validation definition and checkpoint w/ bundled
 # --    actions for easy execution later
 # It BUNDLES up definition validations and also follow-up actions to that.

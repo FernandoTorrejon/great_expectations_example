@@ -5,7 +5,7 @@ from metadata.great_expectations.action1xx import OpenMetadataValidationAction1x
 class OpenMetadataValidationActionTableNotFound(OpenMetadataValidationAction1xx):
     """
     Same behaviour as OpenMetadataValidationAction1xx class except if table name doesnt exist in OpenMetadata,
-    instead of finishing successfully (silent mode), raise an exception to be capture upstream in gx classes.
+    instead of finishing successfully (silent mode), raise an exception to be capture in gx classes.
     """
     type: Literal["open_metadata_validation_action_strict"] = "open_metadata_validation_action_strict"
 
