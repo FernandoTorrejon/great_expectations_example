@@ -31,7 +31,7 @@ Virtual Env
 
     LAB environment.
 
-        venv dir:      .\.venv_lab\Scripts\activate.bat
+        venv dir:      .\.venv-lab\Scripts\activate.bat
         Lib:           uv pip install -r requirements-lab.txt
         Config file:   /config/lab/config.yml
         Checkpoint:    /gx/checkpoints/aemet_prediction_checkpoint-lab.json
@@ -42,7 +42,7 @@ Virtual Env
 
     QA environment.
 
-        venv dir:      .\.venv_qa\Scripts\activate.bat
+        venv dir:      .\.venv-qa\Scripts\activate.bat
         Lib:           uv pip install -r requirements-qa.txt
         Config file:   /config/qa/config.yml
         Checkpoint:    /gx/checkpoints/aemet_prediction_checkpoint-qa.json
