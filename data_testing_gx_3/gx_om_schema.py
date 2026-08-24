@@ -1,16 +1,17 @@
-"""Resuelve la ESTRUCTURA (columnas + si admiten nulos) de una tabla desde
-OpenMetadata cuando existe en el catalogo -sin necesidad de leer ningun dato
-de muestra para saberlo.
-
-Si la tabla no esta en OM, o no se puede contactar con OM, obtener_tabla_om()
-devuelve None sin lanzar excepcion: quien llama debe caer al fallback de
-gx_dispatcher.columnas_desde_dataframe(), que deriva la misma informacion del
-propio CSV -el comportamiento que tenia el proyecto antes de esto.
-
-Los DATOS a validar (el lote que se procesa con batch.validate()) siguen
-viniendo siempre del CSV, exista o no la tabla en OM: OM solo es la fuente de
-la estructura, nunca de los datos.
+# gx_om_schema.py
 """
+Get table data structure from OM (columns, constrains) if it exists in OM catalog instead of reading
+CSV data to infer schema.
+
+Two steps:
+
+    1. gx_om_schema.get_table_OM() -> Get information from OM only if entity table exists in OM or OM endpoint is available.
+    2. gx_dispatcher.all_columns_dataframe() get information (columnNames, require_not_null = True) from DF (csv file)
+
+Validation data (batch.validate(expectation_suite)) is using CSV data file emulating INGESTION DATA from source,
+OM only is used as source structure (no for data)
+"""
+
 import logging
 from typing import List, Any
 
@@ -28,7 +29,7 @@ log = logging.getLogger(__name__)
 def connect_OM(config_file_path):
 
     """
-    Conexion to OpenMetadataValidationAction1xx
+    Connection to OpenMetadataValidationAction1xx
 
     :param config_file_path:  config.yml path file
     :return:
@@ -38,7 +39,7 @@ def connect_OM(config_file_path):
     return OpenMetadata(create_ometa_connection_obj(rendered_config))
 
 
-def get_table_om(ometa_conn, database_service_name, database_name, schema_name, table_name):
+def get_table_OM(ometa_conn, database_service_name, database_name, schema_name, table_name):
 
     """
     Return entity table from OM (if it exists), None if entity table does not exist in OM Metadata Catalog

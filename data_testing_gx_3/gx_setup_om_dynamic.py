@@ -19,7 +19,7 @@ from great_expectations.checkpoint import UpdateDataDocsAction
 from gx_custom_actions import OpenMetadataValidationActionFixed
 #from metadata.great_expectations.action1xx import OpenMetadataValidationAction1xx
 from gx_dispatcher import ExpectationDispatcher, all_columns_dataframe, structural_expectations
-from gx_om_schema import connect_OM, get_columns_from_table_OM, get_table_om
+from gx_om_schema import connect_OM, get_columns_from_table_OM, get_table_OM
 from metadata.ingestion.ometa.client import APIError
 
 # Base Directory
@@ -92,7 +92,7 @@ def setup_and_run(table_name, data_file, database_service_name, database_name,
     columns = None
     try:
         ometa_conn = connect_OM(config_file_path)
-        table_entity = get_table_om(ometa_conn, database_service_name, database_name, schema_name, table_name)
+        table_entity = get_table_OM(ometa_conn, database_service_name, database_name, schema_name, table_name)
         if table_entity is not None:
             columns = get_columns_from_table_OM(table_entity)
             print(f"[{table_name}] structure reading from OpenMetadata: {len(columns)} columns.")
