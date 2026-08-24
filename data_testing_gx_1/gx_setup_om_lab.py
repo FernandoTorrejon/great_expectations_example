@@ -224,7 +224,7 @@ else:
 # Location config.yml
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ENVIRONMENT = os.environ.get("GX_ENVIRONMENT", "lab")  # lab o qa
-config_file_path = os.path.join(BASE_DIR, "config", ENVIRONMENT)
+config_file_path = os.path.join(BASE_DIR, "..", "config", ENVIRONMENT)
 
 # UpdateDataDocsAction ACTION LIST ->
 #   Notify the site builders of all data docs sites of a Data Context that a validation result

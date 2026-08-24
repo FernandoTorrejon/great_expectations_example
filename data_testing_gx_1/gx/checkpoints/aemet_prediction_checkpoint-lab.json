@@ -6,7 +6,7 @@
       "type": "update_data_docs"
     },
     {
-      "config_file_path": "C:\\development\\great-expectations-examples\\data_testing_gx_1\\config\\lab",
+      "config_file_path": "C:\\development\\great-expectations-examples\\data_testing_gx_1\\..\\config\\lab",
       "database_name": "PlatformEntityDatabase",
       "database_service_name": "PlatformEntityDatabaseService",
       "name": "OpenMetadataValidationAction",
@@ -16,7 +16,7 @@
       "type": "open_metadata_validation_action_fixed"
     }
   ],
-  "id": "740672b2-7276-459f-af93-0d3fb617b352",
+  "id": "22545c1c-6b81-42bd-be76-dadefcb64907",
   "name": "aemet_prediction_checkpoint-lab",
   "result_format": {
     "result_format": "COMPLETE"

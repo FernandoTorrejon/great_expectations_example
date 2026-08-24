@@ -1,0 +1,35 @@
+{
+  "table": "AEMET_prediction",
+  "rules": [
+    { "type": "value_in_set", "column": "type", "value_set": ["temperature", "precipitation", "humidity", "wind_speed", "pressure"] },
+    { "type": "value_in_set", "column": "unit", "value_set": ["C", "mm", "%", "km/h", "hPa"] },
+
+    { "type": "match_regex", "column": "date", "regex": "^(?:19|20)\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$" },
+    { "type": "match_regex", "column": "timestamp", "regex": "^(?:19|20)\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?$" },
+    { "type": "match_regex", "column": "value", "regex": "^-?\\d+(\\.\\d+)?$" },
+
+    { "type": "between", "column": "year", "min_value": 0 },
+    { "type": "between", "column": "yearMonth", "min_value": 0 },
+    { "type": "between", "column": "idLocation", "min_value": 0 },
+    { "type": "between", "column": "timestampMillis", "min_value": 0 },
+    { "type": "between", "column": "year", "min_value": 2000, "max_value": 2100 },
+
+    { "type": "of_type", "column": "date", "type_": "str" },
+    { "type": "of_type", "column": "year", "type_": "int64" },
+    { "type": "of_type", "column": "yearMonth", "type_": "int64" },
+    { "type": "of_type", "column": "idLocation", "type_": "int64" },
+    { "type": "of_type", "column": "name", "type_": "str" },
+    { "type": "of_type", "column": "province", "type_": "str" },
+    { "type": "of_type", "column": "timestampMillis", "type_": "int64" },
+    { "type": "of_type", "column": "timestamp", "type_": "str" },
+    { "type": "of_type", "column": "value", "type_": "str" },
+    { "type": "of_type", "column": "type", "type_": "str" },
+    { "type": "of_type", "column": "unit", "type_": "str" },
+
+    { "type": "length_equal", "column": "date", "value": 10 },
+    { "type": "compound_unique", "columns": ["date", "idLocation", "type"] },
+
+    { "type": "length_between", "column": "name", "min_value": 1 },
+    { "type": "length_between", "column": "province", "min_value": 1 }
+  ]
+}

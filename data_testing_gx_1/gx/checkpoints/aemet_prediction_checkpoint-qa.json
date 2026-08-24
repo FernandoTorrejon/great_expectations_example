@@ -6,7 +6,7 @@
       "type": "update_data_docs"
     },
     {
-      "config_file_path": "C:\\development\\great-expectations-examples\\data_testing_gx_1\\config\\qa",
+      "config_file_path": "C:\\development\\great-expectations-examples\\config\\qa",
       "database_name": "PlatformEntityDatabase",
       "database_service_name": "PlatformEntityDatabaseService",
       "expectation_suite_table_config_map": null,
